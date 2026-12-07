@@ -264,7 +264,7 @@ defineExpose({
 
 <style scoped>
 .setup-page {
-  max-width: 640px;
+  max-width: var(--w-form);
   margin: 0 auto;
   padding: 2rem 1rem;
 }
@@ -299,4 +299,13 @@ defineExpose({
   color: var(--el-text-color-secondary);
   font-size: 0.875rem;
 }
+/* v2 visual: page polish */
+.setup-page{padding:2rem 1rem 3rem}
+.setup-card{border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
+.setup-card h2{position:relative;margin:0 0 1.5rem;padding-left:.75rem}
+.setup-card h2::before{content:"";position:absolute;left:0;top:.2em;width:3px;height:1em;border-radius:99px;background:var(--grad-brand)}
+.setup-card :deep(.el-form-item__label){color:var(--c-text);font-weight:600}
+.jd-panel{padding:1rem;background:var(--c-pri-soft);border:1px solid var(--c-line);border-radius:var(--r-md)}
+.submit{background:var(--grad-brand);border-color:transparent;box-shadow:var(--glow-1)}
+.submit:hover{box-shadow:var(--glow-2)}
 </style>

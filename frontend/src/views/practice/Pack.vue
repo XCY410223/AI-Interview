@@ -72,7 +72,7 @@ onMounted(async () => {
 
 <style scoped>
 .pack-page {
-  max-width: 860px;
+  max-width: var(--w-content);
   margin: 0 auto;
   padding: 2rem 1rem;
 }

@@ -119,7 +119,7 @@ defineExpose({ form, result, submit: onSubmit })
 
 <style scoped>
 .ingest-page {
-  max-width: 720px;
+  max-width: var(--w-form);
   margin: 0 auto;
   padding: 2rem 1rem;
 }
@@ -149,4 +149,10 @@ defineExpose({ form, result, submit: onSubmit })
   color: var(--el-text-color-secondary);
   font-size: 0.875rem;
 }
+/* v2 visual: page polish */
+.ingest-page{padding:2rem 1rem 3rem}
+.submit{background:var(--grad-brand);border-color:transparent;box-shadow:var(--glow-1)}
+.submit:hover{box-shadow:var(--glow-2)}
+.result{background:var(--c-pri-soft);border-color:var(--c-line);border-radius:var(--r-md)}
+.hint{color:var(--c-muted)}
 </style>

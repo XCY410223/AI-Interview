@@ -112,7 +112,7 @@ watch(data, (resume) => {
 
 <style scoped>
 .upload-page {
-  max-width: 720px;
+  max-width: var(--w-form);
   margin: 0 auto;
   padding: 2rem 1rem;
 }
@@ -146,4 +146,11 @@ watch(data, (resume) => {
   text-align: center;
   color: var(--el-text-color-secondary);
 }
+/* v2 visual: page polish */
+.upload-page{padding:2rem 1rem 3rem}
+.upload-drop :deep(.el-upload-dragger){border:1.5px dashed var(--c-pri);border-radius:var(--r-lg);background:var(--c-pri-soft);transition:background var(--dur-1)}
+.upload-drop :deep(.el-upload-dragger:hover){background:var(--c-surface)}
+.upload-drop em{color:var(--c-pri)}
+.hint{color:var(--c-muted)}
+.progress-card{border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
 </style>

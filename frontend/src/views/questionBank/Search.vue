@@ -113,7 +113,7 @@ defineExpose({ form, items, searched, search: onSearch })
 
 <style scoped>
 .search-page {
-  max-width: 900px;
+  max-width: var(--w-content);
   margin: 0 auto;
   padding: 2rem 1rem;
 }
@@ -147,4 +147,10 @@ defineExpose({ form, items, searched, search: onSearch })
   color: var(--el-text-color-secondary);
   font-size: 0.875rem;
 }
+/* v2 visual: page polish */
+.search-page{padding:2rem 1rem 3rem}
+.filter-card{border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
+.item{background:var(--c-surface);border-color:var(--c-line);border-radius:var(--r-lg);box-shadow:var(--shadow-1);transition:box-shadow var(--dur-2) var(--ease-out),transform var(--dur-2) var(--ease-out)}
+.item:hover{box-shadow:var(--shadow-2);transform:translateY(-1px)}
+.item__meta{color:var(--c-muted)}
 </style>

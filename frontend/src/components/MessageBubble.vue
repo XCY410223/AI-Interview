@@ -92,4 +92,13 @@ const DIMENSION_TEXT: Record<string, string> = {
   font-size: 0.8rem;
   text-align: right;
 }
+/* v2 visual: page polish */
+.bubble{border-radius:12px;padding:.6rem .9rem;box-shadow:var(--shadow-1)}
+.bubble--user{background:var(--c-pri-soft)}
+.bubble--interviewer{background:var(--c-surface);border:1px solid var(--c-line)}
+.bubble__role{color:var(--c-muted)}
+.bubble__content{line-height:1.7}
+.score-card{background:var(--c-hover);border-radius:var(--r-md);padding:.6rem}
+.score-card__value{color:var(--c-pri)}
+.score-card__feedback,.score-card__dim-label{color:var(--c-muted)}
 </style>
