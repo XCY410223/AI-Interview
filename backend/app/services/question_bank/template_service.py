@@ -36,8 +36,8 @@ class TemplateService:
             difficulty=difficulty,
             category=category,
             content=content,
-            reference_points=reference_points or None,
-            tags=tags or None,
+            reference_points=reference_points,
+            tags=tags,
             usage_count=0,
         )
         db.add(template)
@@ -94,9 +94,9 @@ class TemplateService:
         if content is not None:
             template.content = content
         if reference_points is not None:
-            template.reference_points = reference_points or None
+            template.reference_points = reference_points
         if tags is not None:
-            template.tags = tags or None
+            template.tags = tags
         await db.commit()
         await db.refresh(template)
         return template

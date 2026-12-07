@@ -9,9 +9,11 @@ import logging
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.common.exceptions import QuestionBankInvalidSource
+from app.common.exceptions import QuestionBankDuplicate, QuestionBankInvalidSource
 from app.models.question import QUESTION_BANK_STATUS_PENDING, QuestionBankItem
 from app.services.question_bank.ingest import content_hash
 
@@ -41,6 +43,13 @@ class QuestionBankService:
     ) -> QuestionBankItem:
         """创建入库作业行（content=原始面经，embedding 空，status=pending）并下发任务。"""
         validate_source_url(source_url)
+        digest = content_hash(company, position, content)
+        existing = await db.execute(
+            select(QuestionBankItem.id).where(QuestionBankItem.content_hash == digest)
+        )
+        if existing.scalar_one_or_none() is not None:
+            # 幂等键已存在：返回 409 而不是让 UNIQUE 约束冒成 500
+            raise QuestionBankDuplicate()
         item = QuestionBankItem(
             user_id=user_id,
             company=company,
@@ -49,11 +58,16 @@ class QuestionBankService:
             content=content,
             source_url=source_url or None,
             collected_at=datetime.now(timezone.utc),
-            content_hash=content_hash(company, position, content),
+            content_hash=digest,
             status=QUESTION_BANK_STATUS_PENDING,
         )
         db.add(item)
-        await db.commit()
+        try:
+            await db.commit()
+        except IntegrityError:
+            # 并发提交同一内容：UNIQUE 兜底，同样转成 409
+            await db.rollback()
+            raise QuestionBankDuplicate() from None
         await db.refresh(item)
         logger.info("question_bank ingest created item_id=%s company=%s position=%s", item.id, company, position)
         return item

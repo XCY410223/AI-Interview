@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import json
 
+from app.core.llm.client import LLMError
 from app.schemas.question_bank import QuestionBankSearchItem
 from app.services.question_bank.retrieval import (
     build_query_text,
@@ -64,6 +65,20 @@ def test_search_cache_miss_embeds_and_fills_cache():
     assert result[0].id == 5
     # 回填缓存
     assert cache_key("字节", "后端", "medium") in redis._data
+
+
+def test_search_falls_back_when_embedding_fails():
+    chunk = make_question_bank_item(item_id=7, embedding=None, status="pending")
+    session = FakeSession().configure(scalars=[chunk])
+    redis = FakeRedis()
+
+    async def embed(texts):
+        raise LLMError("embedding 额度不足")
+
+    result = run(search(session, company="字节", position="后端", difficulty="medium", redis=redis, embed_fn=embed))
+    assert [i.id for i in result] == [7]
+    # 降级结果不写缓存，额度恢复后立即回到向量检索
+    assert cache_key("字节", "后端", "medium") not in redis._data
 
 
 def test_search_zero_hit_returns_empty():

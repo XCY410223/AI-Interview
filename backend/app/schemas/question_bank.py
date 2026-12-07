@@ -10,7 +10,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.schemas.base import ORMModel
 
@@ -109,6 +109,12 @@ class QuestionTemplateOut(ORMModel):
     tags: list = Field(default_factory=list)
     usage_count: int = 0
     created_at: datetime | None = None
+
+    @field_validator("reference_points", "tags", mode="before")
+    @classmethod
+    def _null_to_list(cls, value: object) -> object:
+        """JSONB 历史行可能为 NULL：回显统一成 []，避免 Out 校验 500。"""
+        return [] if value is None else value
 
 
 __all__ = [

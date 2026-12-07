@@ -7,7 +7,7 @@ import pytest
 
 from app.api.v1 import deps
 from app.main import app
-from app.schemas.question_bank import JDParseResponse, JDCapability
+from app.schemas.question_bank import JDCapability, JDParseResponse
 from tests.fakes import make_user
 
 
@@ -105,6 +105,17 @@ def test_ingest_success(qb_client, monkeypatch):
     assert data["task_id"] == "task-1"
 
 
+def test_ingest_duplicate_returns_409(qb_client, monkeypatch):
+    _patch_enqueue(monkeypatch)
+    first = qb_client.post("/api/v1/question-bank/ingest", json=_ingest_payload())
+    assert first.status_code == 202
+    # FakeSession 不落库，模拟 content_hash 命中的查询结果
+    qb_client.state["db"].configure(scalar_one_or_none=1)
+    resp = qb_client.post("/api/v1/question-bank/ingest", json=_ingest_payload())
+    assert resp.status_code == 409
+    assert resp.json()["code"] == "QUESTION_BANK_DUPLICATE"
+
+
 def test_ingest_invalid_source_url_rejected(qb_client, monkeypatch):
     _patch_enqueue(monkeypatch)
     resp = qb_client.post(
@@ -149,6 +160,17 @@ def _template_payload():
 def test_template_create_requires_auth(client):
     resp = client.post("/api/v1/question-bank/templates", json=_template_payload())
     assert resp.status_code == 401
+
+
+def test_template_create_with_empty_lists(qb_client):
+    payload = _template_payload()
+    payload["reference_points"] = []
+    payload["tags"] = []
+    resp = qb_client.post("/api/v1/question-bank/templates", json=payload)
+    assert resp.status_code == 201
+    data = resp.json()
+    assert data["reference_points"] == []
+    assert data["tags"] == []
 
 
 def test_template_create_and_get(qb_client):

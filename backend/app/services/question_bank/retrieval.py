@@ -7,14 +7,17 @@
 from __future__ import annotations
 
 import json
+import logging
 
 from redis.asyncio import Redis
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.llm.client import llm_client
+from app.core.llm.client import LLMError, llm_client
 from app.models.question import QuestionBankItem
 from app.schemas.question_bank import QuestionBankSearchItem
+
+logger = logging.getLogger(__name__)
 
 SEARCH_CACHE_TTL = 600  # 10min（spec §9.6）
 DEFAULT_TOP_K = 8
@@ -49,6 +52,34 @@ async def cosine_search(
             QuestionBankItem.deleted_at.is_(None),
         )
         .order_by(QuestionBankItem.embedding.cosine_distance(query_vector))
+        .limit(top_k)
+    )
+    rows = (await db.execute(stmt)).scalars().all()
+    return list(rows)
+
+
+async def fallback_search(
+    db: AsyncSession,
+    *,
+    company: str,
+    position: str,
+    difficulty: str,
+    top_k: int = DEFAULT_TOP_K,
+) -> list[QuestionBankItem]:
+    """Embedding 不可用时的降级检索：同域按时间倒序，保证页面不 500。
+
+    查询文本本身只含 company/position/difficulty，降级结果与向量检索的召回域一致，
+    仅少了相似度排序；不写缓存，避免额度恢复后继续命中降级结果。
+    """
+    stmt = (
+        select(QuestionBankItem)
+        .where(
+            QuestionBankItem.company == company,
+            QuestionBankItem.position == position,
+            QuestionBankItem.difficulty == difficulty,
+            QuestionBankItem.deleted_at.is_(None),
+        )
+        .order_by(QuestionBankItem.created_at.desc())
         .limit(top_k)
     )
     rows = (await db.execute(stmt)).scalars().all()
@@ -109,7 +140,19 @@ async def search(
         if cached is not None:
             return cached[:top_k]
 
-    vectors = await embed_fn([build_query_text(company, position, difficulty)])
+    try:
+        vectors = await embed_fn([build_query_text(company, position, difficulty)])
+    except LLMError as exc:
+        # 额度不足 / 网络故障等：降级为同域检索，页面可用但无相似度排序
+        logger.warning("embedding 不可用，降级为同域检索：%s", exc)
+        rows = await fallback_search(
+            db,
+            company=company,
+            position=position,
+            difficulty=difficulty,
+            top_k=top_k,
+        )
+        return _to_search_items(rows)
     query_vector = vectors[0]
     rows = await cosine_search(
         db,
@@ -132,5 +175,6 @@ __all__ = [
     "cache_key",
     "build_query_text",
     "cosine_search",
+    "fallback_search",
     "search",
 ]
