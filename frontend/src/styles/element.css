@@ -1,0 +1,33 @@
+/* Element Plus 基础映射：只改观感（颜色 / 圆角 / 字体），不改尺寸、定位与显示隐藏。
+ * 主色不在此文件启用，见 element-brand.css。 */
+:root{
+  --el-border-radius-base: var(--r-sm);
+  --el-border-radius-small: var(--r-sm);
+  --el-card-border-radius: var(--r-lg);
+  --el-font-family: var(--font-sans);
+  --el-text-color-primary: var(--c-ink);
+  --el-text-color-regular: var(--c-text);
+  --el-border-color: var(--c-line);
+  --el-border-color-light: var(--c-line);
+  --el-border-color-lighter: var(--c-line);
+  --el-bg-color: var(--c-surface);
+  --el-fill-color-blank: var(--c-surface);
+
+  /* 表格：只改颜色，不改列宽、行高与布局 */
+  --el-table-header-bg-color: #F0F3FA;
+  --el-table-header-text-color: #6B7A93;
+  --el-table-text-color: var(--c-text);
+  --el-table-border-color: #EEF1F7;
+  --el-table-row-hover-bg-color: #FAFBFE;
+}
+
+/* 卡片阴影：只在 Element 自身启用阴影时生效，尊重 shadow="never" */
+.el-card.is-always-shadow{
+  box-shadow: var(--shadow-1);
+}
+
+/* 页头：统一标题观感，不改结构 */
+.el-page-header__content{
+  color: var(--c-ink);
+  font-weight: 600;
+}

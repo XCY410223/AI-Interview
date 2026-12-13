@@ -1,0 +1,16 @@
+/* 品牌主色：默认不引入。
+ * 启用方式：在 main.ts 中追加 import './styles/element-brand.css'
+ * 前提：三页试点通过、全站视觉走查完成。
+ *
+ * Element Plus 的 light-3/5/7/8/9、dark-2、rgb 均为编译期写死色值，
+ * 只改 --el-color-primary 会残留旧蓝色，故必须整族覆盖。 */
+:root{
+  --el-color-primary:#2F4BD8;
+  --el-color-primary-rgb:47, 75, 216;
+  --el-color-primary-light-3:#6D81E4;
+  --el-color-primary-light-5:#97A5EC;
+  --el-color-primary-light-7:#C1C9F3;
+  --el-color-primary-light-8:#D5DBF7;
+  --el-color-primary-light-9:#EAEDFB;
+  --el-color-primary-dark-2:#263CAD;
+}

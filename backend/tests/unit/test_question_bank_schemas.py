@@ -73,3 +73,17 @@ def test_ingest_request_valid_default_difficulty():
 def test_ingest_request_source_url_optional():
     req = IngestRequest(company="字节", position="后端", content="一段面经", source_url="https://example.com/x")
     assert req.source_url == "https://example.com/x"
+
+
+def test_template_out_null_jsonb_fields_become_empty_lists():
+    from types import SimpleNamespace
+
+    from app.schemas.question_bank import QuestionTemplateOut
+
+    row = SimpleNamespace(
+        id=1, position="后端", difficulty="medium", category="项目", content="题",
+        reference_points=None, tags=None, usage_count=0, created_at=None,
+    )
+    out = QuestionTemplateOut.model_validate(row)
+    assert out.reference_points == []
+    assert out.tags == []

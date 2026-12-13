@@ -185,7 +185,7 @@ defineExpose({ replay, reportId, reEvaluations, load, onReEvaluate })
 
 <style scoped>
 .replay-page {
-  max-width: 860px;
+  max-width: var(--w-content);
   margin: 0 auto;
   padding: 2rem 1rem;
 }
@@ -247,4 +247,12 @@ defineExpose({ replay, reportId, reEvaluations, load, onReEvaluate })
 .re-eval-btn {
   margin-top: 0.25rem;
 }
+/* v2 visual: page polish */
+.replay-page{padding:2rem 1rem 3rem}
+.summary-card,.question-card{border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
+.question-content{color:var(--c-text)}
+.round-label,.summary-card__report{color:var(--c-muted)}
+.re-eval{background:var(--c-amber-soft);border-color:var(--c-amber);border-radius:var(--r-md)}
+.re-eval__score{color:var(--c-amber)}
+.re-eval__feedback{color:var(--c-muted)}
 </style>

@@ -31,6 +31,8 @@ def test_create():
     ))
     assert session.added == [t]
     assert t.usage_count == 0
+    assert t.reference_points == []
+    assert t.tags == []
 
 
 def test_get_not_found_raises():

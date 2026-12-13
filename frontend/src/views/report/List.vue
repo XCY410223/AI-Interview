@@ -118,7 +118,7 @@ function gradeText(row: ReportListItem): string {
 
 <style scoped>
 .list-page {
-  max-width: 960px;
+  max-width: var(--w-wide);
   margin: 0 auto;
   padding: 2rem 1rem;
 }
@@ -130,4 +130,7 @@ function gradeText(row: ReportListItem): string {
   justify-content: flex-end;
   margin-top: 1rem;
 }
+/* v2 visual: page polish */
+.list-page{padding:2rem 1rem 3rem}
+.list-page :deep(.el-card){border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
 </style>

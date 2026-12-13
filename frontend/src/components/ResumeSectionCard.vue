@@ -65,4 +65,9 @@ const personal = () => props.parsed.personal ?? {}
   margin-right: 0.5rem;
   margin-bottom: 0.25rem;
 }
+/* v2 visual: page polish */
+.section-item{padding:.6rem .5rem;border-bottom-color:var(--c-line);border-radius:var(--r-sm);transition:background var(--dur-1)}
+.section-item:hover{background:var(--c-hover)}
+.section-item__meta{color:var(--c-muted)}
+.tech-tag{margin-right:.5rem;margin-bottom:.25rem;border-radius:99px;background:var(--c-pri-soft);border-color:transparent;color:var(--c-pri)}
 </style>

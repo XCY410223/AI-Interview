@@ -204,7 +204,7 @@ defineExpose({ generatePractice, practiceCount })
 
 <style scoped>
 .report-page {
-  max-width: 960px;
+  max-width: var(--w-content);
   margin: 0 auto;
   padding: 2rem 1rem;
 }
@@ -219,7 +219,16 @@ defineExpose({ generatePractice, practiceCount })
 .report-header__score {
   font-size: 2.2rem;
   font-weight: bold;
-  color: var(--el-color-primary);
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.report-header :deep(.el-tag) {
+  border: 0;
+  border-radius: 99px;
+  background: var(--c-pri-soft);
+  color: var(--c-pri);
 }
 .report-card {
   margin-bottom: 1rem;
@@ -237,6 +246,14 @@ defineExpose({ generatePractice, practiceCount })
   margin: 0;
   padding-left: 1.2rem;
 }
+.report-list li {
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--r-sm);
+  transition: background var(--dur-1);
+}
+.report-list li:hover {
+  background: var(--c-pri-soft);
+}
 .report-actions {
   display: flex;
   gap: 0.75rem;
@@ -249,8 +266,9 @@ defineExpose({ generatePractice, practiceCount })
   margin-top: 0.5rem;
 }
 .question-item {
-  padding: 0.5rem 0;
+  padding: 0.75rem 0.5rem;
   border-bottom: 1px solid var(--el-border-color-lighter);
+  border-radius: var(--r-sm);
 }
 .question-item:last-child {
   border-bottom: none;
