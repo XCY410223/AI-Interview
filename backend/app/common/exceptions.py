@@ -214,6 +214,14 @@ class QuestionBankRetrievalError(QuestionBankError):
     http_status = 502
 
 
+class QuestionBankDuplicate(QuestionBankError):
+    """同一 (company, position, content) 已入库（content_hash UNIQUE 幂等键，§9.6）。"""
+
+    code = "QUESTION_BANK_DUPLICATE"
+    message = "这条面经已经入库，无需重复提交"
+    http_status = 409
+
+
 # ---- PRACTICE（M4：弱项专项练习）----
 class PracticeNotFound(AppError):
     code = "PRACTICE_NOT_FOUND"
