@@ -36,11 +36,14 @@ onMounted(async () => {
 
 <style scoped>
 .detail-page {
-  max-width: 720px;
+  max-width: var(--w-form);
   margin: 0 auto;
   padding: 2rem 1rem;
 }
 .header {
   margin-bottom: 1.5rem;
 }
+/* v2 visual: page polish */
+.detail-page{padding:2rem 1rem 3rem}
+.detail-page :deep(.el-card){border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
 </style>

@@ -5,12 +5,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const mocks = vi.hoisted(() => ({
   listResumes: vi.fn(),
   listReports: vi.fn(),
+  listInterviews: vi.fn(),
   push: vi.fn(),
   logout: vi.fn(),
 }))
 
 vi.mock('@/api/resume', () => ({ listResumes: mocks.listResumes }))
 vi.mock('@/api/report', () => ({ listReports: mocks.listReports }))
+vi.mock('@/api/interview', () => ({ listInterviews: mocks.listInterviews }))
 vi.mock('vue-router', () => ({ useRouter: () => ({ push: mocks.push }) }))
 vi.mock('@/stores/auth', () => ({
   useAuthStore: () => ({ user: { email: 'a@b.com' }, logout: mocks.logout }),
@@ -26,6 +28,7 @@ beforeEach(() => {
   vi.clearAllMocks()
   mocks.listResumes.mockResolvedValue({ total: 1, items: [resume()] })
   mocks.listReports.mockResolvedValue({ total: 0, items: [] })
+  mocks.listInterviews.mockResolvedValue({ total: 0, items: [] })
 })
 
 describe('DashboardView', () => {
@@ -52,5 +55,4 @@ describe('DashboardView', () => {
     expect(wrapper.text()).toContain('良好')
     wrapper.unmount()
   })
-
 })

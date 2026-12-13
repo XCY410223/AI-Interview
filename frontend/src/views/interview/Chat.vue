@@ -196,7 +196,7 @@ defineExpose({ submit: onSubmit, input })
   display: flex;
   flex-direction: column;
   height: 100vh;
-  max-width: 860px;
+  max-width: var(--w-content);
   margin: 0 auto;
 }
 .chat-header {
@@ -246,4 +246,9 @@ defineExpose({ submit: onSubmit, input })
   margin: 0.5rem 0 1rem;
   color: var(--el-text-color-secondary);
 }
+/* v2 visual: page polish */
+.chat-header{background:var(--c-glass);border-bottom-color:var(--c-line);backdrop-filter:blur(10px)}
+.chat-input{background:var(--c-surface);border-top-color:var(--c-line)}
+.messages{padding:1.25rem 1rem;gap:.9rem}
+.chat-finished__hint{color:var(--c-muted)}
 </style>
